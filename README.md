@@ -1,29 +1,31 @@
 # Cyber Threat Intelligence MCP Server
 
-A Java 17 / Spring Boot service for automated cybersecurity indicator checks, Jira issue monitoring, threat intelligence lookups, and email alerts.
+A Java Spring Boot application for analyzing IP addresses and domains using multiple threat intelligence services. It integrates Jira issue ingestion, AbuseIPDB, VirusTotal, Google Safe Browsing, MySQL persistence, scheduled checks, and email notifications.
 
-## Features
-- Polls Jira for issues on a schedule
-- Checks IP addresses with AbuseIPDB and VirusTotal
-- Checks domains with VirusTotal and URLs with Google Safe Browsing
-- Stores checked entities and issues in MySQL
-- Sends email notifications for detected threats
-- Includes Docker and Maven build configuration
+> **Protocol note:** The project uses MCP in its naming, but support for the standard Model Context Protocol has not been independently verified.
 
-## Technology
-Java 17, Spring Boot, Spring Data JPA, MySQL, Maven, Docker, Jira REST API, AbuseIPDB, VirusTotal, Google Safe Browsing, Spring Mail.
+## Stack
+Java 17 · Spring Boot 3.5.5 · Maven · MySQL · Docker · Spring Mail
 
-## Setup
-1. Install Java 17 and Maven (or use the included Maven wrapper).
-2. Create `src/main/resources/application.properties` based on `src/main/resources/application.properties.example`, substituting your own environment values.
-3. Configure the Jira and threat intelligence API credentials, database access, and SMTP email settings through environment variables.
-4. Start MySQL, then run `./mvnw spring-boot:run` (Windows: `mvnw.cmd spring-boot:run`).
-5. For Docker Compose, set `MYSQL_ROOT_PASSWORD` in your environment or a local untracked `.env`, then run `docker compose up --build`.
+## Configuration
+1. Copy `.env.example` to `.env` and fill in your own credentials.
+2. Copy `src/main/resources/application.properties.example` to `src/main/resources/application.properties`.
+3. Start the services with `docker compose up --build`. The application is exposed on local port **8081**, mapped to container port 8080. MySQL is exposed on local port **3307**.
+4. For local development, make sure MySQL is available and run `./mvnw spring-boot:run` (or `mvnw.cmd spring-boot:run` on Windows). Use environment variables to supply credentials.
 
-**Security:** Never commit real API keys, application configuration with credentials, or `.env` files. The provided configuration example uses environment-variable placeholders. Change default passwords in any existing environments.
+**Security:** Keep `.env`, `application.properties`, API keys, email passwords, and database passwords out of version control. The included examples contain placeholders, not usable credentials.
 
-## Provenance
-Imported from the project archive supplied by the repository owner. Matching source files are also available at [mr-kamlesh-pawar/MCP-Server-Multi-API-Threat-Detection-Alert-System](https://github.com/mr-kamlesh-pawar/MCP-Server-Multi-API-Threat-Detection-Alert-System). Review the original project's license and permissions before redistributing.
+## Main capabilities
+- Scheduled Jira issue retrieval
+- IP reputation checks with AbuseIPDB
+- IP/domain analysis via VirusTotal
+- Google Safe Browsing lookups
+- Results storage using Spring Data JPA and MySQL
+- Email notifications for flagged entities
+
+## Project origin
+Uploaded project archive: `MCP-Server-Multi-API-Threat-Detection-Alert-System-main.zip`.
+Original public source: https://github.com/mr-kamlesh-pawar/MCP-Server-Multi-API-Threat-Detection-Alert-System
 
 ## Notes
-The project has not been run or integration-tested as part of this import. The name MCP is used by the source project; standard Model Context Protocol interoperability has not been independently verified.
+This repository is a source-code upload. Running builds and validating API credentials are separate steps.
